@@ -1,0 +1,60 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Graduation Cap -->
+    <path
+        android:fillColor="#51358F"
+        android:pathData="M54,17 L19,32 L54,47 L89,32 Z"/>
+
+    <path
+        android:fillColor="#6C4AB6"
+        android:pathData="M31,38 L31,47 Q54,62 77,47 L77,38 L54,48 Z"/>
+
+    <!-- Golden Tassel -->
+    <path
+        android:strokeColor="#D4AF37"
+        android:strokeWidth="2.5"
+        android:pathData="M87,32 L87,45"/>
+
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M85,45 L89,45 L91,50 L87,52 L83,50 Z"/>
+
+    <!-- Stylish S -->
+    <path
+        android:fillColor="#51358F"
+        android:pathData="M70,58
+        C65,53 45,52 39,60
+        C32,70 68,69 68,79
+        C68,88 49,90 38,82
+        L32,88
+        C45,100 77,96 77,80
+        C77,64 43,68 45,60
+        C47,55 63,56 68,62 Z"/>
+
+    <!-- Open Book -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M17,78
+        Q35,70 54,83
+        Q73,70 91,78
+        L91,91
+        Q72,85 54,98
+        Q36,85 17,91 Z"/>
+
+    <!-- Book Center -->
+    <path
+        android:strokeColor="#6C4AB6"
+        android:strokeWidth="2"
+        android:pathData="M54,83 L54,97"/>
+
+    <!-- Book Pages -->
+    <path
+        android:strokeColor="#B39DDB"
+        android:strokeWidth="1.5"
+        android:pathData="M23,83 Q36,80 46,87 M62,87 Q74,80 85,83"/>
+
+</vector>
