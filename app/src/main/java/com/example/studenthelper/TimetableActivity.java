@@ -25,7 +25,7 @@ public class TimetableActivity extends AppCompatActivity
 
     private DatabaseHelper databaseHelper;
     private RecyclerView timetableRecyclerView;
-    private TextView emptyText;
+    private View emptyState;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,8 +36,9 @@ public class TimetableActivity extends AppCompatActivity
 
         databaseHelper = new DatabaseHelper(this);
         timetableRecyclerView = findViewById(R.id.recycler_timetable);
-        emptyText = findViewById(R.id.text_empty);
+        emptyState = findViewById(R.id.empty_state);
         MaterialButton addButton = findViewById(R.id.btn_add_timetable);
+        MaterialButton emptyAddButton = findViewById(R.id.btn_empty_add);
         TextView backButton = findViewById(R.id.btn_back);
 
         timetableRecyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -50,6 +51,12 @@ public class TimetableActivity extends AppCompatActivity
         });
 
         addButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                openAddForm();
+            }
+        });
+        emptyAddButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 openAddForm();
@@ -85,11 +92,13 @@ public class TimetableActivity extends AppCompatActivity
         timetableRecyclerView.setAdapter(adapter);
 
         if (timetableList.isEmpty()) {
-            emptyText.setVisibility(View.VISIBLE);
+            emptyState.setVisibility(View.VISIBLE);
             timetableRecyclerView.setVisibility(View.GONE);
+            findViewById(R.id.btn_add_timetable).setVisibility(View.GONE);
         } else {
-            emptyText.setVisibility(View.GONE);
+            emptyState.setVisibility(View.GONE);
             timetableRecyclerView.setVisibility(View.VISIBLE);
+            findViewById(R.id.btn_add_timetable).setVisibility(View.VISIBLE);
         }
     }
 

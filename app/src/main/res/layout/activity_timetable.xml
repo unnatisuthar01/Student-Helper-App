@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/screen_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -49,17 +50,60 @@
             android:clipToPadding="false"
             android:padding="16dp" />
 
-        <TextView
-            android:id="@+id/text_empty"
+        <ScrollView
+            android:id="@+id/empty_state"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_gravity="center"
-            android:gravity="center"
-            android:padding="32dp"
-            android:text="@string/no_classes"
-            android:textColor="@color/gray"
-            android:textSize="15sp"
-            android:visibility="gone" />
+            android:fillViewport="true"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <ImageView
+                    android:layout_width="96dp"
+                    android:layout_height="96dp"
+                    android:background="@drawable/bg_empty_icon"
+                    android:contentDescription="@string/timetable"
+                    android:padding="24dp"
+                    android:src="@drawable/ic_timetable"
+                    android:tint="@color/colorPrimary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:gravity="center"
+                    android:text="@string/empty_state_heading"
+                    android:textColor="@color/text_primary"
+                    android:textSize="21sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="@string/empty_timetable_message"
+                    android:textColor="@color/gray"
+                    android:textSize="15sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_empty_add"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="@string/add_timetable"
+                    android:textAllCaps="false"
+                    app:cornerRadius="16dp" />
+            </LinearLayout>
+        </ScrollView>
     </FrameLayout>
 
     <com.google.android.material.button.MaterialButton
@@ -71,5 +115,6 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="16dp"
         android:text="@string/add_class"
-        android:textAllCaps="false" />
+        android:textAllCaps="false"
+        app:cornerRadius="16dp" />
 </LinearLayout>

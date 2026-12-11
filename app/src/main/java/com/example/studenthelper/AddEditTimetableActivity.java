@@ -1,6 +1,7 @@
 package com.example.studenthelper;
 
 import android.app.TimePickerDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TimePicker;
@@ -175,7 +176,11 @@ public class AddEditTimetableActivity extends AppCompatActivity {
         }
 
         if (saved) {
-            Toast.makeText(this, R.string.saved, Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(this, SuccessActivity.class);
+            intent.putExtra(SuccessActivity.EXTRA_MESSAGE, getString(
+                    timetableId == -1 ? R.string.timetable_added_successfully
+                            : R.string.timetable_updated_successfully));
+            startActivity(intent);
             finish();
         } else {
             Toast.makeText(this, R.string.save_failed, Toast.LENGTH_SHORT).show();
